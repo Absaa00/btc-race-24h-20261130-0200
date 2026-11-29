@@ -25,20 +25,26 @@ the position:
   at **−0.75%** under cost, or trailing stop **−0.75%** from the highest
   close since entry.
 
-## Validation (local simulator, fee 4 bps + slip 2 bps + impact)
+## Validation
 
-| Window | Market | Net PnL | Round trips |
-| --- | --- | --- | --- |
-| dev window (28–29 Nov, proxy: Coinbase BTC-USD 1m) | +0.10% | **+$3.53** | 2 |
-| race 17 Nov dev window | +0.49% | +$2.09 | 2 |
-| race 15 Nov dev window | −4.00% | +$3.38 | 2 |
-| race 18 Nov dev window | −2.80% | +$12.84 | 1 |
-| race 23 Nov dev window | +3.64% | +$10.16 | 3 |
+Local simulator (fills at the next bar's open, fee 4 bps + slip 2 bps +
+impact) calibrated against the kit's own `grade-local` harness — the
+harness runs $0.66–$1.86 above the simulator on the four windows below,
+so the simulator is slightly conservative.
 
-Positive on every window tested; no window loses money. The dev-window
-figure is a proxy (the kit's frozen cbBTC bars were not available to this
-build session); the final dev grade must be confirmed with the
-competition kit's `grade-local` before submission.
+| Window | Market | Net PnL (grade-local) | Fills | Max DD |
+| --- | --- | --- | --- | --- |
+| dev window (28–29 Nov, proxy: Coinbase BTC-USD 1m) | +0.10% | **+$3.44** (simulator only) | 4 | 1.3% |
+| race 17 Nov dev window | +0.49% | +$3.68 | 4 | 1.61% |
+| race 15 Nov dev window | −4.00% | +$5.83 | 4 | 1.06% |
+| race 18 Nov dev window | −2.80% | +$13.50 | 2 | 0.64% |
+| race 23 Nov dev window | +3.64% | +$11.97 | 6 | 1.93% |
+
+Positive on every window tested, 0 rejected orders, L1 reproduced on all
+four harness runs. The dev-window figure is a proxy (the kit's frozen
+cbBTC bars were not available to this build session); the final dev grade
+must be confirmed with the competition kit's `grade-local` before
+submission.
 
 ## Run
 
